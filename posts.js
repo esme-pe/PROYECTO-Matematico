@@ -26,6 +26,35 @@ const publicaciones = [
     archivo: "entradas/Ecuacion-primer-grado.js",
     fecha: "2026-10-29",
     resumen: "Procedimiento general para resolver cualquier ecuación de primer grado."
+  },
+  //Unidad 3
+  {
+    id: "mtrz1",
+    titulo: "Matriz I",
+    archivo: "entradas/Matriz-I.js",
+    fecha: "2026-12-03",
+    resumen: "Definición, tipos de matrices, suma/resta, multiplicación escalar, multiplicación matricial, Transpuesta, Inversa (2x2)"
+  },
+  {
+    id: "mtrz2",
+    titulo: "Matriz II",
+    archivo: "entradas/Matriz-II.js",
+    fecha: "2026-12-03",
+    resumen: "Determinantes, determinantes de 2x2, determinantes de 3x3 (Sarrus), Cofactores (nxn)"
+  },
+  {
+    id: "mtrz3",
+    titulo: "Matriz III",
+    archivo: "entradas/Matriz-III.js",
+    fecha: "2026-12-03",
+    resumen: "Sistemas de ecuaciones, matriz expandida, método de Gauss, método de Gauss-Jordan"
+  },
+  {
+    id: "mtrz4",
+    titulo: "Matriz IV",
+    archivo: "entradas/Matriz-IV.js",
+    fecha: "2026-12-03",
+    resumen: "Sistemas de ecuaciones, matriz expandida, método de Gauss, método de Gauss-Jordan"
   }
   
 ];
