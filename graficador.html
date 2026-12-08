@@ -6,16 +6,31 @@
     <title>Graficador de Matrices - Blog Matemático</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Andika&display=swap');
+        @font-face {
+            font-family: 'magic';
+            src: url(fuente/magic.ttf) format('truetype');
+        }
+        html {
+            background-color: #2a1a14;
+            background-image: url(img/laptop.jpg);
+            background-size: 100% auto;
+            background-position: top center;
+            background-repeat: repeat-y;
+        }
         body {
             font-family: 'Andika', sans-serif;
-            max-width: 700px;
-            margin: 20px auto;
-            padding: 10px;
-            color: #CFA6B3;
-            background-image: url(img/fondo.jpg);
-            background-size: cover;
+            box-sizing: border-box;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 150px 140px 150px;
+            min-height: 150vh;
+            color: #44312c;                      /* antes: #CFA6B3, que no se lee sobre fondo blanco */
+            background-image: url(img/cafe.png);
+            background-size: 100% 100%;
+            background-position: center top;
+            background-repeat: no-repeat;
+            position: relative;
         }
-
         header {
             border-bottom: 2px solid #FFB8F0;
             padding-bottom: 10px;
@@ -37,13 +52,13 @@
             font-size: 18px;
             color: #c565b0;
             margin-top: 25px;
-            border-bottom: 1px solid #645040;
+            border-bottom: 1px solid #fbccf0;
             padding-bottom: 5px;
         }
 
         .panel {
             background-color: #F4F0EB;
-            border: 1px solid #645040;
+            border: 1px solid #22c710;
             border-radius: 6px;
             padding: 12px 15px;
             margin-bottom: 12px;
@@ -99,7 +114,7 @@
             display: flex;
             flex-wrap: wrap;
             gap: 4px;
-            border-bottom: 2px solid #1a5276;
+            border-bottom: 2px solid #761a61;
         }
 
         .pestana {
@@ -107,7 +122,7 @@
             align-items: center;
             gap: 8px;
             background-color: #645040;
-            color: #555;
+            color: #ffffff;
             border: 1px solid #ccc;
             border-bottom: none;
             border-radius: 6px 6px 0 0;
@@ -122,8 +137,8 @@
         }
 
         .pestana.activa {
-            background-color: #1a5276;
-            border-color: #1a5276;
+            background-color: #6d0550;
+            border-color: #bd278d;
             color: white;
             font-weight: bold;
         }
@@ -163,7 +178,7 @@
 
         #info {
             font-size: 13px;
-            color: #555;
+            color: #f4d4ed;
             margin-top: 6px;
         }
 
@@ -200,7 +215,7 @@
         .titulo-panel {
             margin: 0 0 8px 0;
             font-size: 16px;
-            color: #1a5276;
+            color: #761a61;
         }
 
         .operaciones {
@@ -222,14 +237,14 @@
         }
 
         .operaciones a {
-            color: #1a5276;
+            color: #dd2fa6;
             font-weight: bold;
             text-decoration: none;
             min-width: 105px;
         }
 
         .operaciones a:hover {
-            color: #2980b9;
+            color: #543e30;
             text-decoration: underline;
         }
 
@@ -285,8 +300,12 @@
 
         .nota {
             font-size: 13px;
-            color: #555;
+            color: #382d26;
             margin: 6px 0 0 0;
+        }
+        header small,
+        body > .nota {
+            color: #fdcee9;
         }
     </style>
 </head>

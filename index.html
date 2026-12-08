@@ -6,7 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog Matemático</title>
     <style>
+        
         @import url('https://fonts.googleapis.com/css2?family=Andika&display=swap');
+
+        @font-face {
+            font-family: 'magic';
+            src: url(fuente/magic.ttf) format('truetype');   
+        }
         html {
             background-color: #2a1a14;
             background-image: url(img/laptop.jpg);
@@ -18,23 +24,30 @@
         body {
             font-family: 'Andika', sans-serif;
             box-sizing: border-box;
-            max-width: 1200px;
+            max-width: 1300px;
             margin: 0 auto;
-            padding: 250px 200px 250px;
+            padding: 150px 140px 150px;
             min-height: 150vh;
             color: #222;
-            background-image: url(img/fondo.png);
+            background-image: url(img/cafe.png);
             background-size: 100% 100%;
             background-position: center top;
             background-repeat: no-repeat;
+            position: relative;
         }
 
         h1 {
 /* Para cambiar el color del titulo aqui */
             color: #FFB8F0;
+            font-family: 'magic', sans-serif;
+            font-size: 9rem;
+            letter-spacing: 3px;
+            top: -200px;
             cursor: pointer;
             border-bottom: 2px solid #FFB8F0;
             padding-bottom: 5px;
+            position: relative;
+            z-index: 20;
         }
 /* lit los subtitulos */
         .subtitulo {
@@ -42,7 +55,7 @@
             color: #E675C2;
             margin-top: 25px;
             border-bottom: 1px solid #ccc;
-            padding-bottom: 5px;
+            padding-bottom: 10px;
         }
 /* conceptos rapidos*/
         p {
@@ -53,17 +66,37 @@
         }
 
         /* Lista de entradas cargadas dinámicamente */
+        .caja-principal {
+            background-color: #fafafa;
+            border: 5px inset #fbcbe4;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 18px;
+        }
+
+        .titulo-centrado {
+            font-size: 18px;
+            color: #E675C2;
+            text-align: center;
+            border: 1px dotted #E675C2;
+            border-radius: 12px;
+            padding: 4px 10px;
+            width: fit-content;
+            margin: 0 auto 12px;
+        }        
         #lista-entradas {
             list-style-type: none;
             padding: 0;
+            margin: 0;
         }
 
         #lista-entradas li {
             background-color: #F4F0EB;
             border: 1px solid #ddd;
             border-radius: 6px;
-            padding: 15px;
-            margin-bottom: 12px;
+            padding: 5px;
+            margin-bottom: 2px;
+            
             transition: transform 0.2s, box-shadow 0.2s;
         }
 
@@ -127,71 +160,166 @@
         .cambio-color {
             color: #c0392b;
         }
-	
+        .divisor {
+            position: absolute;
+            top: 200px;
+            left: 0;
+            right: 0;
+            z-index: 10;
+            margin: 0;
+            height: 600px;
+            background-image: url(img/liston.png);
+            background-size: 88% 200%;
+            background-repeat: no-repeat;
+            background-position: center;
+            pointer-events: none;
+        }
+        .pestanas {
+            top: 170px;
+            left: 700px;
+            display: flex;              /* los pone en fila */
+            flex-direction: row;        /* seguro extra: fila, no columna */
+            gap: 10px;
+            position: absolute;           /* para poder ponerlo encima del encaje */
+            z-index: 20;                /* encima del encaje */
+        }
+
+        .pestanas a {
+            display: block;
+            width: 150px;               /* ancho de la imagen */
+            height: 90px;               /* alto de la imagen */
+            line-height: 60px;          /* centra el texto en vertical */
+            text-align: center;         /* centra el texto en horizontal */
+            background-image: url(img/cartel.png);
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            background-color: transparent;
+            border: none;
+            color: #684C3B;
+            text-decoration: none;
+            font-size: 15px;
+        }
 
 /* Tarjeta de herramientas */
-.herramienta {
-    display: block;
-    background-color: #fafafa;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    padding: 15px;
-    margin-bottom: 12px;
-    color: #1a5276;
-    text-decoration: none;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
+        .herramienta {
+            display: block;
+            background-color: #fafafa;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 12px;
+            color: #1a5276;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
 
-.herramienta:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-}
+        .herramienta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
 
-.herramienta strong {
-    display: block;
-    font-size: 18px;
-}
+        .herramienta strong {
+            display: block;
+            font-size: 18px;
+        }
 
-.herramienta span {
-    display: block;
-    margin-top: 8px;
-    font-size: 14px;
-    color: #555;
-}
+        .herramienta span {
+            display: block;
+            margin-top: 8px;
+            font-size: 14px;
+            color: #555;
+        }
 
+        .cuerpo {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 12px;
+            margin-top: -160px;
+        }
+
+        .caja-lateral {
+            background-color: #fafafa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 12px;
+        }
+
+        .caja-lateral h3 {
+            margin: 0 0 8px;
+            font-size: 15px;
+            color: #E675C2;
+            text-align: center;
+        }
+        .pestanas-lateral {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25spx;
+        }
+
+        .pestanas-lateral a {
+            display: block;
+            width: 240px;
+            height: 144px;
+            line-height: 96px;
+            text-align: center;
+            background-image: url(img/cartel.png);
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            color: #684C3B;
+            text-decoration: none;
+            font-size: 20px;
+        }
     </style>
 
 
 
 </head>
-<body>
-
+    <body>
+    
     <h1 id="titulo" onclick="cambiarColorTitulo()">Blog Matemático</h1>
 
-    <h2 class="subtitulo">Entradas del Blog</h2>
-    
+    <div class="divisor"></div>
+
+    <div class="cuerpo">
+
+        <aside class="lateral">
+            <div class="caja-lateral">
+                <h3>Navegación</h3>
+                <nav class="pestanas-lateral">
+                    <a href="#" onclick="mostrarVista('inicio'); return false;">Inicio</a>
+                    <a href="#" onclick="mostrarVista('temas'); return false;">Temas</a>
+                    <a href="graficador.html">Graficador</a>
+                </nav>
+            </div>
+        </aside>
+
+        <div class="caja-principal" id="vista-inicio">
+            <h2 class="titulo-centrado">BIENVENIDO</h2>
+            <p>¡Bienvenido a mi Blog Matemático! Aquí documento lo que voy aprendiendo en Fundamentos de Álgebra: desde productos notables y factorización hasta matrices, determinantes y sistemas de ecuaciones.
+
+Cada entrada explica un tema con su procedimiento y ejemplos resueltos. Al final encontrarás el Graficador de Matrices, una herramienta donde cada número es un pixel y puedes aplicar operaciones para ver cómo cambia la imagen.</p>
+
+            <h2 class="subtitulo">Recursos y Conceptos Básicos</h2>
+
+            <ul id="conceptos" class="interactivo">
+                <li onclick="resaltarElemento(this)">Álgebra: Manipulación de símbolos y ecuaciones.</li>
+                <li onclick="resaltarElemento(this)">Geometría: Estudio de las propiedades de figuras y espacios.</li>
+                <li onclick="resaltarElemento(this)">Cálculo: Análisis del cambio y del movimiento.</li>
+                <li onclick="resaltarElemento(this)">Estadística: Análisis y tratamiento de datos.</li>
+            </ul>
+        </div>
+
+        <div class="caja-principal oculto" id="vista-temas">
+            <h2 class="titulo-centrado">ENTRADAS</h2>
+            <ul id="lista-entradas"></ul>
+        </div>
+
+    </div>
     <!-- Aquí JavaScript inyectará las entradas desde posts.js -->
-    <ul id="lista-entradas"></ul>
 
-<h2 class="subtitulo">Herramientas</h2>
-
-<a class="herramienta" href="graficador.html">
-    <strong>Graficador de Matrices</strong>
-    <span>Convierte una matriz en imagen y aplícale operaciones matriciales.</span>
-</a>
-
-    <h2 class="subtitulo">Recursos y Conceptos Básicos</h2>
-
-    <p onclick="alternarLista('conceptos')" style="cursor: pointer;">
-        Conceptos Rápidos (Haz clic para mostrar u ocultar)
-    </p>
-
-    <ul id="conceptos" class="interactivo oculto">
-        <li onclick="resaltarElemento(this)">Álgebra: Manipulación de símbolos y ecuaciones.</li>
-        <li onclick="resaltarElemento(this)">Geometría: Estudio de las propiedades de figuras y espacios.</li>
-        <li onclick="resaltarElemento(this)">Cálculo: Análisis del cambio y del movimiento.</li>
-        <li onclick="resaltarElemento(this)">Estadística: Análisis y tratamiento de datos.</li>
-    </ul>
+       
 
     <!-- Archivo de configuración que contiene el arreglo de entradas -->
     <script src="posts.js"></script>
@@ -218,6 +346,11 @@
         function cambiarColorTitulo() {
             var titulo = document.getElementById('titulo');
             titulo.classList.toggle('cambio-color');
+        }
+
+        function mostrarVista(nombre) {
+            document.getElementById('vista-inicio').classList.toggle('oculto', nombre !== 'inicio');
+            document.getElementById('vista-temas').classList.toggle('oculto', nombre !== 'temas');
         }
 
         function alternarLista(id) {
