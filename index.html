@@ -2,6 +2,7 @@
 <html lang="es">
         
 <head>
+    <link rel="icon" type="image/png" href="img/favicon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=1200">
     <title>Blog Matemático</title>
@@ -10,8 +11,8 @@
         @import url('https://fonts.googleapis.com/css2?family=Andika&display=swap');
 
         @font-face {
-            font-family: 'magic';
-            src: url(fuente/magic.ttf) format('truetype');   
+            font-family: 'Aurora';
+            src: url(fuente/Aurora.otf) format('truetype');   
         }
         html {
             background-color: #2a1a14;
@@ -39,15 +40,24 @@
         h1 {
 /* Para cambiar el color del titulo aqui */
             color: #FFB8F0;
-            font-family: 'magic', sans-serif;
-            font-size: 9rem;
+            font-family: 'Aurora', sans-serif;
+            font-size: 4.6rem;
             letter-spacing: 3px;
-            top: -200px;
+            top: -100px;
             cursor: pointer;
             border-bottom: 2px solid #FFB8F0;
             padding-bottom: 5px;
             position: relative;
             z-index: 20;
+        }
+        .texto-titulo {
+            display: inline-block;
+            animation: jerky 1s infinite;
+        }
+
+        @keyframes jerky {
+            0%, 50%   { transform: rotate(1deg); }
+            51%, 100% { transform: rotate(-1deg); }
         }
 /* lit los subtitulos */
         .subtitulo {
@@ -75,11 +85,11 @@
         }
 
         .titulo-centrado {
-            font-size: 18px;
+            font-family: 'Aurora', sans-serif;
+            font-size: 30px;
             color: #E675C2;
             text-align: center;
-            border: 1px dotted #E675C2;
-            border-radius: 12px;
+            border: none;
             padding: 4px 10px;
             width: fit-content;
             margin: 0 auto 12px;
@@ -102,7 +112,7 @@
 
         #lista-entradas li:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 8px rgba(255, 0, 170, 0.711);
         }
 
         #lista-entradas a {
@@ -162,7 +172,7 @@
         }
         .divisor {
             position: absolute;
-            top: 200px;
+            top: 240px;
             left: 0;
             right: 0;
             z-index: 10;
@@ -174,72 +184,17 @@
             background-position: center;
             pointer-events: none;
         }
-        .pestanas {
-            top: 170px;
-            left: 700px;
-            display: flex;              /* los pone en fila */
-            flex-direction: row;        /* seguro extra: fila, no columna */
-            gap: 10px;
-            position: absolute;           /* para poder ponerlo encima del encaje */
-            z-index: 20;                /* encima del encaje */
-        }
-
-        .pestanas a {
-            display: block;
-            width: 150px;               /* ancho de la imagen */
-            height: 90px;               /* alto de la imagen */
-            line-height: 60px;          /* centra el texto en vertical */
-            text-align: center;         /* centra el texto en horizontal */
-            background-image: url(img/cartel.png);
-            background-size: 100% 100%;
-            background-repeat: no-repeat;
-            background-color: transparent;
-            border: none;
-            color: #684C3B;
-            text-decoration: none;
-            font-size: 15px;
-        }
-
-/* Tarjeta de herramientas */
-        .herramienta {
-            display: block;
-            background-color: #fafafa;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            padding: 15px;
-            margin-bottom: 12px;
-            color: #1a5276;
-            text-decoration: none;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .herramienta:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
-
-        .herramienta strong {
-            display: block;
-            font-size: 18px;
-        }
-
-        .herramienta span {
-            display: block;
-            margin-top: 8px;
-            font-size: 14px;
-            color: #555;
-        }
 
         .cuerpo {
             display: grid;
-            grid-template-columns: 400px 1fr;
+            grid-template-columns: 250px 1fr;
             gap: 12px;
-            margin-top: -160px;
+            margin-top: 0px;
         }
 
         .caja-lateral {
-            background-color: #fafafa;
-            border: 1px solid #ddd;
+            background-color: #fdabd020;
+            border: 1px solid #deb1cb;
             border-radius: 8px;
             padding: 10px;
             margin-bottom: 12px;
@@ -255,22 +210,37 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 25spx;
+            gap: 25px;
         }
 
         .pestanas-lateral a {
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             width: 240px;
             height: 144px;
-            line-height: 96px;
-            text-align: center;
             background-image: url(img/cartel.png);
             background-size: 100% 100%;
             background-repeat: no-repeat;
             color: #684C3B;
             text-decoration: none;
             font-size: 20px;
+            
+            font-family: 'Aurora', sans-serif;
+            font-size: 30px;
+            color: #684C3B;
         }
+         
+        .pestanas-lateral a:hover {
+            color: #fc05ae;
+            text-decoration: none;
+            animation: resplandor 1s infinite;
+        }
+        @keyframes resplandor {
+            0%, 100% { filter: drop-shadow(0 0 4px #FFB8F0); }
+            50%      { filter: drop-shadow(0 0 16px #E675C2); }
+        }
+
     </style>
 
 
@@ -278,7 +248,7 @@
 </head>
     <body>
     
-    <h1 id="titulo" onclick="cambiarColorTitulo()">Blog Matemático</h1>
+    <h1 id="titulo" onclick="cambiarColorTitulo()"><span class="texto-titulo">Blog Matemático</span></h1>
 
     <div class="divisor"></div>
 
@@ -286,7 +256,6 @@
 
         <aside class="lateral">
             <div class="caja-lateral">
-                <h3>Navegación</h3>
                 <nav class="pestanas-lateral">
                     <a href="#" onclick="mostrarVista('inicio'); return false;">Inicio</a>
                     <a href="#" onclick="mostrarVista('temas'); return false;">Temas</a>
@@ -296,7 +265,7 @@
         </aside>
 
         <div class="caja-principal" id="vista-inicio">
-            <h2 class="titulo-centrado">BIENVENIDO</h2>
+            <h2 class="titulo-centrado">========== Bienvenido =========</h2>
             <p>¡Bienvenido a mi Blog Matemático! Aquí documento lo que voy aprendiendo en Fundamentos de Álgebra: desde productos notables y factorización hasta matrices, determinantes y sistemas de ecuaciones.
 
 Cada entrada explica un tema con su procedimiento y ejemplos resueltos. Al final encontrarás el Graficador de Matrices, una herramienta donde cada número es un pixel y puedes aplicar operaciones para ver cómo cambia la imagen.</p>
@@ -312,7 +281,7 @@ Cada entrada explica un tema con su procedimiento y ejemplos resueltos. Al final
         </div>
 
         <div class="caja-principal oculto" id="vista-temas">
-            <h2 class="titulo-centrado">ENTRADAS</h2>
+            <h2 class="titulo-centrado">========== Temas =========</h2>
             <ul id="lista-entradas"></ul>
         </div>
 
